@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f36b21">
+  <title>WESTSIDE FOOD | Order meals & drinks</title>
+  <style>
+    :root{--orange:#f36b21;--ink:#202124;--muted:#70757a;--line:#ececec;--cream:#fff8f2;--green:#16834a}
+    *{box-sizing:border-box} body{margin:0;font-family:Inter,Arial,sans-serif;color:var(--ink);background:#fafafa}
+    header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+    .top{max-width:1240px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;letter-spacing:-.7px}
+    .logo{width:42px;height:42px;border-radius:13px;background:var(--orange);color:white;display:grid;place-items:center;font-size:22px}
+    .brand span:last-child{color:var(--orange)}
+    .tag{color:var(--muted);font-size:13px}
+    .hero{background:linear-gradient(115deg,#fff0e5,#fff 65%);padding:34px 22px}
+    .hero-inner{max-width:1240px;margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px}
+    .hero-photo{width:100%;height:280px;object-fit:cover;border-radius:22px;box-shadow:0 12px 28px #7d3a1b24}
+    h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 12px;letter-spacing:-1.7px}
+    .hero p{color:#5e6063;margin:0;max-width:520px;line-height:1.6}
+    .hero-pill{background:#fff;border:1px solid #f5d5c1;border-radius:999px;padding:12px 17px;font-weight:700;color:#a94a16;white-space:nowrap}
+    main{max-width:1240px;margin:28px auto;padding:0 22px;display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:26px;align-items:start}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:10px;margin:0 0 17px}
+    h2{font-size:24px;margin:0;letter-spacing:-.5px}.sub{font-size:13px;color:var(--muted);margin-top:5px}
+    .menu-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+    .item{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+    .food-art{height:155px;background:#f4eee9;overflow:hidden}
+    .food-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .25s ease}
+    .item:hover .food-art img{transform:scale(1.04)}
+    .item-body{padding:14px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .item h3{font-size:15px;margin:0}.desc{font-size:12px;color:var(--muted);line-height:1.4;min-height:32px}
+    .item-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+    .price{font-weight:800;color:#202124}
+    button{border:0;border-radius:10px;background:var(--orange);color:white;font-weight:750;padding:10px 13px;cursor:pointer}
+    button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:not-allowed}
+    .cart{background:white;border:1px solid var(--line);border-radius:18px;padding:19px;position:sticky;top:88px}
+    .cart h2{font-size:21px}.empty{padding:22px 0;color:var(--muted);font-size:14px;text-align:center}
+    .cart-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:12px 0;border-bottom:1px solid #f0f0f0;font-size:13px}
+    .qty{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--muted)}
+    .qty button{padding:3px 8px;border-radius:7px;background:#f2f2f2;color:#333}
+    .total{display:flex;justify-content:space-between;font-size:18px;font-weight:850;padding:16px 0}
+    .checkout{border-top:1px solid var(--line);padding-top:15px}
+    label{display:block;font-size:12px;font-weight:750;margin:11px 0 6px}
+    input,textarea,select{width:100%;padding:11px 12px;border:1px solid #ddd;border-radius:10px;font:inherit;font-size:14px;background:#fff}
+    textarea{resize:vertical;min-height:65px}
+    .payment-note{background:var(--cream);border:1px solid #f5dfd0;border-radius:11px;padding:11px;font-size:12px;line-height:1.5;margin-top:10px}
+    .place{width:100%;margin-top:13px;padding:13px}
+    .small{font-size:11px;color:var(--muted);line-height:1.5;margin-top:12px}
+    footer{max-width:1240px;margin:35px auto 0;padding:22px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line)}
+    @media(max-width:900px){main{grid-template-columns:1fr}.cart{position:static}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-photo{height:230px}}
+    @media(max-width:520px){.top{padding:12px 16px}.tag{display:none}.hero{padding:25px 17px}.hero-inner{display:flex;flex-direction:column;align-items:stretch;gap:18px}.hero-photo{height:190px;border-radius:16px}.hero-pill{display:inline-block;margin-top:18px}main{padding:0 15px;margin-top:20px}.menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.food-art{height:115px}.item-body{padding:11px}.item h3{font-size:13px}.desc{font-size:11px}.item-bottom{align-items:flex-start;flex-direction:column}.item-bottom button{width:100%}}
+  </style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">W</div><div>WESTSIDE <span>FOOD</span></div></div>
+  <div class="tag">Good food. Easy ordering.</div>
+</div></header>
+<section class="hero"><div class="hero-inner">
+  <div><h1>Your favourites,<br>made easy.</h1><p>Browse the menu, see the meals, add your favourites to the cart and place your order directly with WESTSIDE FOOD on WhatsApp.</p><div class="hero-pill">🍽️ Fresh meals & drinks</div></div>
+  <img class="hero-photo" src="images/jollof-rice-chicken.jpg" alt="Jollof rice served with chicken" fetchpriority="high">
+</div></section>
+<main>
+  <section>
+    <div class="section-head"><div><h2>Explore our menu</h2><div class="sub">Choose what you would like to order. All prices are in Ghana cedis (GH₵).</div></div></div>
+    <div class="menu-grid" id="menu"></div>
+  </section>
+  <aside class="cart">
+    <h2>Your order <span id="cart-count" style="color:#888;font-size:14px;font-weight:600">(0)</span></h2>
+    <div id="cart-items"><div class="empty">Your cart is empty.<br>Add something delicious from the menu.</div></div>
+    <div class="total"><span>Total</span><span id="total">GH₵0.00</span></div>
+    <div class="checkout">
+      <h2 style="font-size:18px">Your details</h2>
+      <label for="customer">Full name</label><input id="customer" autocomplete="name" placeholder="Enter your name">
+      <label for="phone">Phone number</label><input id="phone" autocomplete="tel" inputmode="tel" placeholder="Enter your phone number">
+      <label for="location">Delivery location / pickup details</label><input id="location" placeholder="Where should we bring your order?">
+      <label for="payment">Payment method</label>
+      <select id="payment"><option value="Mobile Money">Mobile Money</option><option value="Cash on Delivery">Cash on Delivery</option></select>
+      <div class="payment-note"><strong>Mobile Money details</strong><br>Number: 0592133236<br>Name: Eunice Konadu<br><span style="color:#8a4b29">Please confirm payment with WESTSIDE FOOD. This website does not automatically verify payments.</span></div>
+      <label for="notes">Order notes (optional)</label><textarea id="notes" placeholder="Any extra instructions?"></textarea>
+      <button class="place" id="place-order" onclick="placeOrder()">Place order on WhatsApp</button>
+      <div class="small">Your order message will open in WhatsApp. Please press Send in WhatsApp to submit it. Your order is not received until you send the message and the business confirms it.</div>
+    </div>
+  </aside>
+</main>
+<footer>© <span id="year"></span> WESTSIDE FOOD. Thank you for choosing us.</footer>
+<script>
+const WHATSAPP_NUMBER = "233592133236";
+const menuItems = [
+  {id:1,name:"Jollof Rice & Chicken",price:65,desc:"A tasty serving of jollof with chicken.",image:"images/jollof-rice-chicken.jpg"},
+  {id:2,name:"Fried Rice & Chicken",price:70,desc:"Fried rice served with chicken.",image:"images/fried-rice-chicken.jpg"},
+  {id:3,name:"Grilled Chicken",price:55,desc:"Grilled chicken, full of flavour.",image:"images/grilled-chicken.jpg"},
+  {id:4,name:"Pepperoni Pizza",price:95,desc:"Classic pizza with pepperoni.",image:"images/pizza.jpg"},
+  {id:5,name:"Chicken Pizza",price:100,desc:"Pizza topped with chicken.",image:"images/pizza.jpg"},
+  {id:6,name:"Coca-Cola",price:12,desc:"Chilled soft drink.",image:"images/soft-drinks.jpg"},
+  {id:7,name:"Bottled Water",price:6,desc:"Refreshing bottled water.",image:"images/soft-drinks.jpg"},
+  {id:8,name:"Fresh Juice",price:18,desc:"A refreshing fruit drink.",image:"images/soft-drinks.jpg"}
+];
+const cart = {};
+const money = n => "GH₵" + n.toFixed(2);
+function renderMenu(){
+  document.getElementById("menu").innerHTML = menuItems.map(item => `
+    <article class="item"><div class="food-art"><img src="${item.image}" alt="${item.name}" loading="lazy"></div><div class="item-body">
+      <h3>${item.name}</h3><div class="desc">${item.desc}</div>
+      <div class="item-bottom"><span class="price">${money(item.price)}</span><button onclick="addItem(${item.id})">Add +</button></div>
+    </div></article>`).join("");
+}
+function addItem(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){
+  const entries=Object.entries(cart);
+  const count=entries.reduce((s,[,q])=>s+q,0);
+  const total=entries.reduce((s,[id,q])=>s+menuItems.find(x=>x.id==id).price*q,0);
+  document.getElementById("cart-count").textContent=`(${count})`;
+  document.getElementById("total").textContent=money(total);
+  document.getElementById("cart-items").innerHTML=entries.length?entries.map(([id,q])=>{
+    const item=menuItems.find(x=>x.id==id);
+    return `<div class="cart-row"><div><strong>${item.name}</strong><div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div></div><strong>${money(item.price*q)}</strong></div>`;
+  }).join(""):`<div class="empty">Your cart is empty.<br>Add something delicious from the menu.</div>`;
+}
+function placeOrder(){
+  const entries=Object.entries(cart);
+  if(!entries.length){alert("Please add at least one item to your cart.");return}
+  const name=document.getElementById("customer").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const location=document.getElementById("location").value.trim();
+  if(!name||!phone||!location){alert("Please enter your name, phone number and delivery location.");return}
+  const payment=document.getElementById("payment").value;
+  const notes=document.getElementById("notes").value.trim();
+  const lines=entries.map(([id,q])=>{const item=menuItems.find(x=>x.id==id);return `• ${item.name} x${q} — ${money(item.price*q)}`});
+  const total=entries.reduce((s,[id,q])=>s+menuItems.find(x=>x.id==id).price*q,0);
+  const message=`Hello WESTSIDE FOOD, I would like to place an order:\n\n${lines.join("\n")}\n\nTotal: ${money(total)}\n\nCustomer: ${name}\nPhone: ${phone}\nLocation: ${location}\nPayment method: ${payment}\n${payment==="Mobile Money"?"MoMo number: 0592133236\nMoMo name: Eunice Konadu\n":""}${notes?"Order notes: "+notes+"\n":""}\nPlease confirm my order. Thank you.`;
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,"_blank");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderMenu();renderCart();
+</script>
+</body>
+</html>
